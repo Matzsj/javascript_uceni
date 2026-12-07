@@ -2,50 +2,77 @@
     box-sizing: border-box;
 }
 
+html,
 body {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: 72px repeat(6, 64px);
-    grid-template-areas:
-        "displej displej displej displej"
-        "modulo ce clear backspace"
-        "reciprocal square sqrt divide"
-        "seven eight nine multiply"
-        "four five six minus"
-        "one two three plus"
-        "sign zero decimal equals";
-    gap: 6px;
-    width: min(100% - 32px, 340px);
-    margin: 40px auto;
-    padding: 12px;
-    border: 1px solid #d5d5d5;
-    border-radius: 8px;
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
     background: #f3f3f3;
-    box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+    color: #202020;
     font-family: "Segoe UI", sans-serif;
 }
 
+#hra {
+    position: fixed;
+    top: 8px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+}
+
+#hra h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+#hra p {
+    margin: 2px 8px 0;
+    font-size: 12px;
+}
+
 #displej {
-    grid-area: displej;
+    position: fixed;
+    top: 48px;
+    left: 50%;
     display: flex;
+    width: min(240px, calc(100% - 32px));
+    height: 44px;
     align-items: center;
     justify-content: flex-end;
-    padding: 8px 12px;
-    background: white;
-    border-radius: 4px;
-    font-size: 32px;
+    padding: 6px 12px;
+    transform: translateX(-50%);
     overflow: hidden;
+    border: 1px solid #d5d5d5;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 28px;
 }
 
 button {
-    min-width: 0;
-    border: 1px solid #e1e1e1;
-    border-radius: 4px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    width: 56px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #d0d0d0;
+    border-radius: 6px;
     background: #fff;
     color: #202020;
     font: inherit;
-    font-size: 20px;
+    font-size: 18px;
     cursor: pointer;
+    transition: left 280ms ease, top 280ms ease, background-color 120ms ease;
 }
 
 button:hover {
@@ -57,31 +84,7 @@ button:active {
     background: #d7e8fb;
 }
 
-#modulo { grid-area: modulo; }
-#smazatradek { grid-area: ce; }
-#smazatvse { grid-area: clear; }
-#smazat { grid-area: backspace; }
-#prevracena-hodnota { grid-area: reciprocal; }
-#mocnina { grid-area: square; }
-#odmocnina { grid-area: sqrt; }
-#deleno { grid-area: divide; }
-[id="7"] { grid-area: seven; }
-[id="8"] { grid-area: eight; }
-[id="9"] { grid-area: nine; }
-#krat { grid-area: multiply; }
-[id="4"] { grid-area: four; }
-[id="5"] { grid-area: five; }
-[id="6"] { grid-area: six; }
-#minus { grid-area: minus; }
-[id="1"] { grid-area: one; }
-[id="2"] { grid-area: two; }
-[id="3"] { grid-area: three; }
-#plus { grid-area: plus; }
-#plusminus { grid-area: sign; }
-#nula { grid-area: zero; }
-#tecka { grid-area: decimal; }
 #rovnase {
-    grid-area: equals;
     border-color: #005a9e;
     background: #0067c0;
     color: #fff;
@@ -91,16 +94,8 @@ button:active {
     background: #005a9e;
 }
 
-body > script {
-    display: none;
-}
-
-@media (max-width: 380px) {
-    body {
-        grid-template-rows: 64px repeat(6, 56px);
-        width: calc(100% - 24px);
-        margin: 24px auto;
-        gap: 5px;
-        padding: 9px;
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
     }
 }

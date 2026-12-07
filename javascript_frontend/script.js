@@ -1,3 +1,4 @@
+
 const displej = document.getElementById("displej");
 
 let ulozenaHodnota = null;
@@ -235,6 +236,67 @@ function obsluzTlacitko(tlacitko) {
     }
 }
 
-document.querySelectorAll("button").forEach((tlacitko) => {
-    tlacitko.addEventListener("click", () => obsluzTlacitko(tlacitko));
+const tlacitka = Array.from(document.querySelectorAll("button"));
+
+function rozsypTlacitka() {
+    const sirkaObrazovky = window.innerWidth;
+    const vyskaObrazovky = window.innerHeight;
+    const okraj = 8;
+    const sirkaTlacitka = Math.min(62, Math.max(44, sirkaObrazovky * 0.14));
+    const pocetSloupcu = Math.max(
+        1,
+        Math.min(
+            6,
+            Math.floor((sirkaObrazovky - okraj * 2) / (sirkaTlacitka + 12))
+        )
+    );
+    const pocetRadku = Math.ceil(tlacitka.length / pocetSloupcu);
+    const zacatekHerniPlochy = Math.min(
+        115,
+        Math.max(100, vyskaObrazovky * 0.2)
+    );
+    const vyskaHerniPlochy = Math.max(
+        80,
+        vyskaObrazovky - zacatekHerniPlochy - okraj
+    );
+    const vyskaPolicka = vyskaHerniPlochy / pocetRadku;
+    const vyskaTlacitka = Math.max(30, Math.min(48, vyskaPolicka - 8));
+    const sirkaPolicka =
+        (sirkaObrazovky - okraj * 2) / pocetSloupcu;
+    const pozice = [];
+
+    for (let radek = 0; radek < pocetRadku; radek += 1) {
+        for (let sloupec = 0; sloupec < pocetSloupcu; sloupec += 1) {
+            pozice.push({ radek, sloupec });
+        }
+    }
+
+    for (let i = pozice.length - 1; i > 0; i -= 1) {
+        const nahodnyIndex = Math.floor(Math.random() * (i + 1));
+        [pozice[i], pozice[nahodnyIndex]] = [pozice[nahodnyIndex], pozice[i]];
+    }
+
+    tlacitka.forEach((tlacitko, index) => {
+        const { radek, sloupec } = pozice[index];
+        const dostupnaSirka = Math.max(30, sirkaPolicka - 4);
+        const skutecnaSirka = Math.min(sirkaTlacitka, dostupnaSirka);
+        const volneMistoX = Math.max(0, sirkaPolicka - skutecnaSirka);
+        const volneMistoY = Math.max(0, vyskaPolicka - vyskaTlacitka);
+
+        tlacitko.style.width = `${skutecnaSirka}px`;
+        tlacitko.style.height = `${vyskaTlacitka}px`;
+        tlacitko.style.left = `${okraj + sloupec * sirkaPolicka + Math.random() * volneMistoX}px`;
+        tlacitko.style.top = `${zacatekHerniPlochy + radek * vyskaPolicka + Math.random() * volneMistoY}px`;
+    });
+}
+
+rozsypTlacitka();
+window.addEventListener("resize", rozsypTlacitka);
+window.setInterval(rozsypTlacitka, 5000);
+
+tlacitka.forEach((tlacitko) => {
+    tlacitko.addEventListener("click", () => {
+        obsluzTlacitko(tlacitko);
+        rozsypTlacitka();
+    });
 });
