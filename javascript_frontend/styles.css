@@ -9,7 +9,7 @@ body {
     grid-template-areas:
         "displej displej displej displej"
         "modulo ce clear backspace"
-        "reciprocal sqrt square divide"
+        "reciprocal square sqrt divide"
         "seven eight nine multiply"
         "four five six minus"
         "one two three plus"
@@ -62,8 +62,8 @@ button:active {
 #smazatvse { grid-area: clear; }
 #smazat { grid-area: backspace; }
 #prevracena-hodnota { grid-area: reciprocal; }
-#odmocnina { grid-area: sqrt; }
 #mocnina { grid-area: square; }
+#odmocnina { grid-area: sqrt; }
 #deleno { grid-area: divide; }
 [id="7"] { grid-area: seven; }
 [id="8"] { grid-area: eight; }
