@@ -1,0 +1,93 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(6, 64px);
+    grid-template-areas:
+        "modulo ce clear backspace"
+        "reciprocal sqrt square divide"
+        "seven eight nine multiply"
+        "four five six minus"
+        "one two three plus"
+        "sign zero decimal equals";
+    gap: 6px;
+    width: min(100% - 32px, 340px);
+    margin: 40px auto;
+    padding: 12px;
+    border: 1px solid #d5d5d5;
+    border-radius: 8px;
+    background: #f3f3f3;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+    font-family: "Segoe UI", sans-serif;
+}
+
+button {
+    min-width: 0;
+    border: 1px solid #e1e1e1;
+    border-radius: 4px;
+    background: #fff;
+    color: #202020;
+    font: inherit;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: #b7cde8;
+    background: #eaf3ff;
+}
+
+button:active {
+    background: #d7e8fb;
+}
+
+#modulo { grid-area: modulo; }
+#smazatradek { grid-area: ce; }
+#smazatvse { grid-area: clear; }
+#smazat { grid-area: backspace; }
+#prevracena-hodnota { grid-area: reciprocal; }
+#odmocnina { grid-area: sqrt; }
+#mocnina { grid-area: square; }
+#deleno { grid-area: divide; }
+[id="7"] { grid-area: seven; }
+[id="8"] { grid-area: eight; }
+[id="9"] { grid-area: nine; }
+#krat { grid-area: multiply; }
+[id="4"] { grid-area: four; }
+[id="5"] { grid-area: five; }
+[id="6"] { grid-area: six; }
+#minus { grid-area: minus; }
+[id="1"] { grid-area: one; }
+[id="2"] { grid-area: two; }
+[id="3"] { grid-area: three; }
+#plus { grid-area: plus; }
+#plusminus { grid-area: sign; }
+#nula { grid-area: zero; }
+#tecka { grid-area: decimal; }
+#rovnase {
+    grid-area: equals;
+    border-color: #005a9e;
+    background: #0067c0;
+    color: #fff;
+}
+
+#rovnase:hover {
+    background: #005a9e;
+}
+
+body > script {
+    display: none;
+}
+
+@media (max-width: 380px) {
+    body {
+        grid-template-rows: repeat(6, 56px);
+        width: calc(100% - 24px);
+        margin: 24px auto;
+        gap: 5px;
+        padding: 9px;
+    }
+}
