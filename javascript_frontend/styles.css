@@ -5,8 +5,9 @@
 body {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: repeat(6, 64px);
+    grid-template-rows: 72px repeat(6, 64px);
     grid-template-areas:
+        "displej displej displej displej"
         "modulo ce clear backspace"
         "reciprocal sqrt square divide"
         "seven eight nine multiply"
@@ -22,6 +23,18 @@ body {
     background: #f3f3f3;
     box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
     font-family: "Segoe UI", sans-serif;
+}
+
+#displej {
+    grid-area: displej;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 4px;
+    font-size: 32px;
+    overflow: hidden;
 }
 
 button {
@@ -84,7 +97,7 @@ body > script {
 
 @media (max-width: 380px) {
     body {
-        grid-template-rows: repeat(6, 56px);
+        grid-template-rows: 64px repeat(6, 56px);
         width: calc(100% - 24px);
         margin: 24px auto;
         gap: 5px;
